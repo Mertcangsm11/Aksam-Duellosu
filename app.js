@@ -1,6 +1,6 @@
-import { DATASETS, ESTIMATES } from "./questions.js?v=3";
-import { firebaseConfig } from "./config.js?v=3";
-import { AV, AV_LBL, DEFAULT_AV, EDITOR, avatarSVG, normalizeAv } from "./avatar.js?v=3";
+import { DATASETS, ESTIMATES } from "./questions.js?v=4";
+import { firebaseConfig } from "./config.js?v=4";
+import { AV, AV_LBL, DEFAULT_AV, EDITOR, avatarSVG, normalizeAv } from "./avatar.js?v=4";
 
 /* =========================================================
    Sabitler
@@ -126,42 +126,45 @@ function rngFrom(str) {
   return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// Her veri seti için tüm geçerli çiftler / öğeler sabit tohumla bir kez karıştırılır;
+// günler bu listelerde sırayla ilerler, böylece bir soru liste bitmeden tekrar etmez.
 const EST_ORDER = shuffle(ESTIMATES.map((_, i) => i), rngFrom("tahmin-sirasi-v1"));
+const EST_SETS = DATASETS.filter((d) => d.est);
+const PAIRS = {}, ITEMS = {};
+for (const ds of DATASETS) {
+  const pairs = [];
+  for (let x = 0; x < ds.items.length; x++) for (let y = x + 1; y < ds.items.length; y++) {
+    const a = ds.items[x], b = ds.items[y];
+    const ok = ds.isYear ? Math.abs(a[1] - b[1]) >= ds.minDiff : Math.max(a[1], b[1]) / Math.min(a[1], b[1]) >= ds.minRatio;
+    if (ok) pairs.push([x, y]);
+  }
+  PAIRS[ds.id] = shuffle(pairs, rngFrom("cift-" + ds.id));
+  ITEMS[ds.id] = shuffle(ds.items.map((_, i) => i), rngFrom("oge-" + ds.id));
+}
 const qCache = {};
 function questionsFor(key) {
   if (qCache[key]) return qCache[key];
   const r = rngFrom("duello-" + key);
-  const num = Math.round(Date.parse(key) / D);
-  const used = new Set();
-  const makeCompare = (ds) => {
-    for (let tries = 0; tries < 300; tries++) {
-      const a = ds.items[Math.floor(r() * ds.items.length)], b = ds.items[Math.floor(r() * ds.items.length)];
-      if (a === b || used.has(ds.id + a[0]) || used.has(ds.id + b[0])) continue;
-      const ok = ds.isYear ? Math.abs(a[1] - b[1]) >= ds.minDiff : Math.max(a[1], b[1]) / Math.min(a[1], b[1]) >= ds.minRatio;
-      if (!ok) continue;
-      used.add(ds.id + a[0]); used.add(ds.id + b[0]);
-      const c = ds.lowerWins ? (a[1] < b[1] ? 0 : 1) : (a[1] > b[1] ? 0 : 1);
-      return { k: "c", ask: ds.ask, opts: [{ n: a[0], v: a[1] }, { n: b[0], v: b[1] }], c, unit: ds.unit, isYear: !!ds.isYear, note: ds.note || "" };
-    }
-  };
-  const makeDsEst = (ds) => {
-    for (let tries = 0; tries < 300; tries++) {
-      const a = ds.items[Math.floor(r() * ds.items.length)];
-      if (used.has(ds.id + a[0])) continue;
-      used.add(ds.id + a[0]);
-      return { k: "e", text: ds.estQ(a[0]), ans: a[1], unit: ds.unit, isYear: !!ds.isYear, note: ds.note || "" };
-    }
-  };
-  const cmpSets = shuffle(DATASETS.concat(DATASETS), r).slice(0, 6);
-  const estSets = shuffle(DATASETS.filter((d) => d.est), r).slice(0, 2);
+  const day = Math.round(Date.parse(key) / D) - 20000; // sabit başlangıç
   const list = [];
-  for (const ds of cmpSets) list.push(makeCompare(ds));
-  for (const ds of estSets) list.push(makeDsEst(ds));
-  for (let j = 0; j < 2; j++) {
-    const e = ESTIMATES[EST_ORDER[(((num * 2 + j) % EST_ORDER.length) + EST_ORDER.length) % EST_ORDER.length]];
-    list.push({ k: "e", text: e[0], ans: e[1], unit: e[2] });
+  for (let j = 0; j < 6; j++) {
+    const t = day * 6 + j, ds = DATASETS[t % DATASETS.length], occ = Math.floor(t / DATASETS.length);
+    const pr = PAIRS[ds.id][occ % PAIRS[ds.id].length];
+    let [a, b] = [ds.items[pr[0]], ds.items[pr[1]]];
+    if (r() < 0.5) [a, b] = [b, a];
+    const c = ds.lowerWins ? (a[1] < b[1] ? 0 : 1) : (a[1] > b[1] ? 0 : 1);
+    list.push({ k: "c", ask: ds.ask, opts: [{ n: a[0], v: a[1] }, { n: b[0], v: b[1] }], c, unit: ds.unit, isYear: !!ds.isYear, note: ds.note || "" });
   }
-  return (qCache[key] = shuffle(list.filter(Boolean), r).slice(0, N));
+  for (let j = 0; j < 2; j++) {
+    const t = day * 2 + j, ds = EST_SETS[t % EST_SETS.length], occ = Math.floor(t / EST_SETS.length);
+    const it = ds.items[ITEMS[ds.id][occ % ds.items.length]];
+    list.push({ k: "e", text: ds.estQ(it[0]), ans: it[1], unit: ds.unit, isYear: !!ds.isYear, note: ds.note || "" });
+  }
+  for (let j = 0; j < 2; j++) {
+    const e = ESTIMATES[EST_ORDER[(day * 2 + j) % EST_ORDER.length]];
+    list.push({ k: "e", text: e[0], ans: e[1], unit: e[2], isYear: !!e[3] });
+  }
+  return (qCache[key] = shuffle(list, r));
 }
 const fmtVal = (v, q) => (v == null ? "—" : q.isYear ? String(v) : nf.format(v) + (q.unit ? " " + q.unit : ""));
 function parseNum(s) {
