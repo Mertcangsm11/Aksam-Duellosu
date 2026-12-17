@@ -12,13 +12,21 @@ export const AV = {
   mouth: ["gulus", "kocaman", "sirit", "dil", "ruj", "opucuk", "saskin"],
   facial: ["yok", "biyik", "burma", "keci", "vandyke", "kirli", "cene", "kisasakal", "gursakal", "uzunsakal"],
   beardColor: HAIR_COLORS,
-  face: ["yok", "cil", "ben", "allik", "bant"],
+  face: ["yok", "cil", "ben", "allik", "gamze", "kalpcik", "yildizcik", "bant"],
   glasses: ["yok", "gozluk", "yuvarlak", "gunes", "kalp"],
   head: ["yok", "bere", "sapka", "kulaklik", "tac", "cicek", "kedi"],
   jewel: ["yok", "kupe", "halka", "hizma", "kolye"],
   outfit: ["tisort", "hoodie", "kazak", "balikci", "gomlek", "ceket", "elbise", "forma"],
-  outfitColor: ["#ff6b81", "#ffa94d", "#ffd43b", "#69db7c", "#20c997", "#4dabf7", "#3b5bdb", "#9775fa", "#f783ac", "#343a40", "#f1f3f5"],
-  bg: ["#ffd6e7", "#d6e4ff", "#d3f9d8", "#fff3bf", "#e5dbff", "#ffe0cc", "#c5f6fa", "#ffc9c9"],
+  outfitColor: ["#ff6b81", "#ffa94d", "#ffd43b", "#69db7c", "#20c997", "#4dabf7", "#3b5bdb", "#9775fa", "#f783ac", "#343a40", "#f1f3f5", "#e03131", "#862e3e", "#141414", "#1c2c5b", "#6b7a3a", "#7a4b2a"],
+  outfitPattern: ["duz", "cizgili", "puantiye", "kalpli"],
+  bg: ["#ffd6e7", "#d6e4ff", "#d3f9d8", "#fff3bf", "#e5dbff", "#ffe0cc", "#c5f6fa", "#ffc9c9", "#ff6b6b", "#e03131", "#7a1f2e", "#1a1a1a", "#1c2c5b", "#ff922b", "#51cf66", "#339af0", "#cc5de8"],
+  bgPattern: ["yok", "kalpler", "yildizlar", "puantiye"],
+  hairEnd: HAIR_COLORS,
+  hairAcc: ["yok", "bant", "toka", "fiyonk"],
+  hairAccColor: ["#ff4d8d", "#e03131", "#f5c542", "#ffffff", "#141414", "#4dabf7", "#9775fa", "#69db7c"],
+  liner: ["yok", "ince", "kanat"],
+  shadow: ["#f783ac", "#b197fc", "#a5713f", "#74c0fc", "#e9c46a", "#69db7c", "#343a40"],
+  lip: ["#d6336c", "#e03131", "#a61e4d", "#f783ac", "#c2785c", "#862e9c"],
 };
 
 export const AV_LBL = {
@@ -30,7 +38,9 @@ export const AV_LBL = {
   gulus: "Gülüş", kocaman: "Kahkaha", sirit: "Sırıtma", dil: "Dil", ruj: "Ruj", opucuk: "Öpücük", saskin: "Şaşkın",
   yok: "Yok", biyik: "Bıyık", burma: "Burma bıyık", keci: "Keçi sakal", vandyke: "Bıyık + keçi", kirli: "Kirli sakal",
   cene: "Çene hattı", kisasakal: "Kısa sakal", gursakal: "Gür sakal", uzunsakal: "Uzun sakal",
-  cil: "Çil", ben: "Ben", allik: "Allık", bant: "Yara bandı",
+  cil: "Çil", ben: "Ben", allik: "Allık", bant: "Yara bandı", gamze: "Gamze", kalpcik: "Kalp çıkartma", yildizcik: "Yıldız çıkartma",
+  duz: "Düz", cizgili: "Çizgili", puantiye: "Puantiyeli", kalpli: "Kalpli", kalpler: "Kalpler", yildizlar: "Yıldızlar",
+  toka: "Toka", fiyonk: "Fiyonk", kanat: "Kanatlı",
   gozluk: "Gözlük", yuvarlak: "Yuvarlak", gunes: "Güneş", kalp: "Kalp",
   bere: "Bere", sapka: "Şapka", kulaklik: "Kulaklık", tac: "Taç", cicek: "Çiçek", kedi: "Kedi kulağı",
   kupe: "Küpe", halka: "Halka küpe", hizma: "Hızma", kolye: "Kolye",
@@ -38,8 +48,8 @@ export const AV_LBL = {
 };
 
 export const DEFAULT_AV = {
-  m: { skin: 4, hair: "kisa", hairColor: 2, brows: "normal", eyeShape: "normal", eyes: 0, mouth: "gulus", facial: "kirli", face: "yok", glasses: "yok", head: "yok", jewel: "yok", outfit: "hoodie", outfitColor: 5, bg: 1 },
-  e: { skin: 2, hair: "uzun", hairColor: 3, brows: "ince", eyeShape: "kirpikli", eyes: 1, mouth: "gulus", facial: "yok", face: "yok", glasses: "yok", head: "yok", jewel: "kupe", outfit: "kazak", outfitColor: 8, bg: 0 },
+  m: { outfitPattern: "duz", bgPattern: "yok", hairAcc: "yok", hairAccColor: 0, liner: "yok", lip: 0, skin: 4, hair: "kisa", hairColor: 2, brows: "normal", eyeShape: "normal", eyes: 0, mouth: "gulus", facial: "kirli", face: "yok", glasses: "yok", head: "yok", jewel: "yok", outfit: "hoodie", outfitColor: 5, bg: 1 },
+  e: { outfitPattern: "duz", bgPattern: "yok", hairAcc: "yok", hairAccColor: 0, liner: "yok", lip: 0, skin: 2, hair: "uzun", hairColor: 3, brows: "ince", eyeShape: "kirpikli", eyes: 1, mouth: "gulus", facial: "yok", face: "yok", glasses: "yok", head: "yok", jewel: "kupe", outfit: "kazak", outfitColor: 8, bg: 0 },
 };
 
 // Eski kayıtlardaki tek "acc" alanını yeni alanlara taşır
@@ -75,14 +85,17 @@ export function avatarSVG(a, size = 64) {
   const ec = pick(AV.eyes, a.eyes, 0), oc = pick(AV.outfitColor, a.outfitColor, 5), bg = pick(AV.bg, a.bg, 1);
   const sd = shade(skin, -0.12), hd = shade(hc, -0.25), od = shade(oc, -0.2), bcd = shade(bc, -0.2);
   const browC = shade(Number.isInteger(a.beardColor) && a.hair === "kel" ? bc : hc, -0.25);
-  const H = (d, extra = "") => `<path d="${d}" fill="${hc}" ${extra}/>`;
+  const id = "av" + uid++;
+  const ombre = Number.isInteger(a.hairEnd) && AV.hairEnd[a.hairEnd];
+  const hf = ombre ? `url(#${id}h)` : hc; // saç dolgusu (ombre ise gradyan)
+  const H = (d, extra = "") => `<path d="${d}" fill="${hf}" ${extra}/>`;
 
   // ---- saç ----
   const PART = H("M27,47 Q25,19 50,19 Q75,19 73,47 Q71,33 56,29 Q44,35 27,47 Z");
   const KISA = H("M28,42 Q27,18 50,18 Q73,18 72,42 Q69,29 50,28 Q31,29 28,42 Z");
   const SACAK = H("M26,48 Q24,18 50,18 Q76,18 74,48 L72,40 Q62,35 50,37 Q38,35 28,40 Z");
   const ORTA = H("M27,50 Q24,18 50,19 Q76,18 73,50 Q70,32 52,25 L48,25 Q30,32 27,50 Z");
-  const curls = (pts, r) => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}"/>`).join("");
+  const curls = (pts, r) => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hf}"/>`).join("");
   let back = "", front = "";
   switch (a.hair) {
     case "kazinmis": front = H("M28,40 Q27,19 50,19 Q73,19 72,40 Q68,27 50,26 Q32,27 28,40 Z", 'opacity=".6"'); break;
@@ -90,7 +103,7 @@ export function avatarSVG(a, size = 64) {
     case "yan": front = H("M27,44 Q26,18 50,18 Q74,18 73,44 Q71,31 62,29 Q46,37 30,35 Q28,39 27,44 Z"); break;
     case "pompadour": front = H("M28,41 Q25,14 45,10 Q61,6 71,15 Q77,22 72,41 Q69,27 52,26 Q34,27 28,41 Z") + `<path d="M40,14 Q52,9 64,15" stroke="${hd}" stroke-width="1.5" fill="none" opacity=".6"/>`; break;
     case "kivircik": front = KISA + curls([[30, 34], [34, 25], [42, 20], [50, 18], [58, 20], [66, 25], [70, 34], [27, 43], [73, 43]], 8); break;
-    case "afro": back = `<circle cx="50" cy="34" r="31" fill="${hc}"/>`; front = H("M29,40 Q30,24 50,23 Q70,24 71,40 Q66,31 50,31 Q34,31 29,40 Z"); break;
+    case "afro": back = `<circle cx="50" cy="34" r="31" fill="${hf}"/>`; front = H("M29,40 Q30,24 50,23 Q70,24 71,40 Q66,31 50,31 Q34,31 29,40 Z"); break;
     case "sacak": front = SACAK; break;
     case "bob": back = H("M24,42 Q22,74 31,76 L69,76 Q78,74 76,42 Z"); front = SACAK; break;
     case "uzun": back = H("M25,42 Q22,88 33,94 L67,94 Q78,88 75,42 Z"); front = PART; break;
@@ -100,9 +113,9 @@ export function avatarSVG(a, size = 64) {
       back = curls([[26, 40], [23, 50], [24, 61], [26, 72], [29, 83], [35, 91], [74, 40], [77, 50], [76, 61], [74, 72], [71, 83], [65, 91]], 9);
       front = KISA + curls([[31, 33], [37, 24], [45, 20], [53, 19], [61, 22], [67, 28], [71, 36]], 8); break;
     case "atkuyrugu": back = H("M68,28 Q94,38 84,80 Q80,60 70,46 Z"); front = PART; break;
-    case "ikikuyruk": back = `<ellipse cx="21" cy="56" rx="7" ry="15" fill="${hc}"/><ellipse cx="79" cy="56" rx="7" ry="15" fill="${hc}"/><circle cx="25" cy="42" r="3" fill="${shade(hc, 0.4)}"/><circle cx="75" cy="42" r="3" fill="${shade(hc, 0.4)}"/>`; front = ORTA; break;
-    case "orgu": back = H("M26,42 Q24,66 31,70 L69,70 Q76,66 74,42 Z"); front = PART + [62, 69, 76, 83, 90].map((y, k) => `<ellipse cx="${71 + k * 0.8}" cy="${y}" rx="4.6" ry="4.4" fill="${k % 2 ? hc : hd}"/>`).join(""); break;
-    case "topuz": back = `<circle cx="50" cy="15" r="10" fill="${hc}"/>`; front = PART; break;
+    case "ikikuyruk": back = `<ellipse cx="21" cy="56" rx="7" ry="15" fill="${hf}"/><ellipse cx="79" cy="56" rx="7" ry="15" fill="${hf}"/><circle cx="25" cy="42" r="3" fill="${shade(hc, 0.4)}"/><circle cx="75" cy="42" r="3" fill="${shade(hc, 0.4)}"/>`; front = ORTA; break;
+    case "orgu": back = H("M26,42 Q24,66 31,70 L69,70 Q76,66 74,42 Z"); front = PART + [62, 69, 76, 83, 90].map((y, k) => `<ellipse cx="${71 + k * 0.8}" cy="${y}" rx="4.6" ry="4.4" fill="${k % 2 ? hf : hd}"/>`).join(""); break;
+    case "topuz": back = `<circle cx="50" cy="15" r="10" fill="${hf}"/>`; front = PART; break;
     case "kel": front = `<ellipse cx="42" cy="30" rx="6" ry="3" fill="#fff" opacity=".25"/>`; break;
     default: front = KISA;
   }
@@ -150,16 +163,28 @@ export function avatarSVG(a, size = 64) {
       default: return `<ellipse cx="${x}" cy="47" rx="3.2" ry="3.8" fill="${ec}"/><circle cx="${x + 1.2}" cy="45.6" r="1.1" fill="#fff"/>`;
     }
   };
-  const eyesSvg = a.eyeShape === "kirpma" ? eye(41, "normal") + eye(59, "mutlu") : eye(41, a.eyeShape) + eye(59, a.eyeShape);
+  let eyesSvg = a.eyeShape === "kirpma" ? eye(41, "normal") + eye(59, "mutlu") : eye(41, a.eyeShape) + eye(59, a.eyeShape);
+  const shadowC = Number.isInteger(a.shadow) ? AV.shadow[a.shadow] : null;
+  const shadowSvg = shadowC ? [41, 59].map((x) => `<ellipse cx="${x}" cy="44.2" rx="5.4" ry="3.2" fill="${shadowC}" opacity=".6"/>`).join("") : "";
+  const closedEye = (x) => a.eyeShape === "mutlu" || (a.eyeShape === "kirpma" && x === 59);
+  if (a.liner === "ince" || a.liner === "kanat") {
+    eyesSvg += [41, 59].filter((x) => !closedEye(x)).map((x) => {
+      const out = x < 50 ? -1 : 1, ox = x + out * 3.4;
+      const line = `<path d="M${x - 3.4},45.6 Q${x},42.4 ${x + 3.4},45.6" stroke="#111" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+      const wing = a.liner === "kanat" ? `<path d="M${ox},45.6 L${ox + out * 2.6},43.6" stroke="#111" stroke-width="1.3" stroke-linecap="round"/>` : "";
+      return line + wing;
+    }).join("");
+  }
 
+  const lc = pick(AV.lip, a.lip, 0), lcd = shade(lc, -0.25);
   // ---- ağız ----
   const mouths = {
     gulus: `<path d="M43,60 Q50,66 57,60" stroke="#7a2e2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
     kocaman: `<path d="M42,59 Q50,70 58,59 Z" fill="#7a2e2e"/><path d="M44,59.6 L56,59.6 L55,61.6 L45,61.6 Z" fill="#fff"/>`,
     sirit: `<path d="M44,62 Q52,64 57,58" stroke="#7a2e2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
     dil: `<path d="M43,60 Q50,66 57,60" stroke="#7a2e2e" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M47.5,62.6 Q50,68 52.5,62.6 Z" fill="#ff6b81"/>`,
-    ruj: `<path d="M43,60.2 Q46.5,57.6 50,59.4 Q53.5,57.6 57,60.2 Q50,66.5 43,60.2 Z" fill="#d6336c"/><path d="M43.5,60.4 Q50,62 56.5,60.4" stroke="#a61e4d" stroke-width=".8" fill="none"/>`,
-    opucuk: `<ellipse cx="51" cy="61" rx="2.6" ry="3" fill="#d6336c"/><path d="M48.6,61 L53.4,61" stroke="#a61e4d" stroke-width=".7"/>`,
+    ruj: `<path d="M43,60.2 Q46.5,57.6 50,59.4 Q53.5,57.6 57,60.2 Q50,66.5 43,60.2 Z" fill="${lc}"/><path d="M43.5,60.4 Q50,62 56.5,60.4" stroke="${lcd}" stroke-width=".8" fill="none"/>`,
+    opucuk: `<ellipse cx="51" cy="61" rx="2.6" ry="3" fill="${lc}"/><path d="M48.6,61 L53.4,61" stroke="${lcd}" stroke-width=".7"/>`,
     saskin: `<ellipse cx="50" cy="61.5" rx="3" ry="3.8" fill="#7a2e2e"/>`,
   };
 
@@ -168,6 +193,9 @@ export function avatarSVG(a, size = 64) {
     cil: [[34, 53], [37, 55], [33, 56.5], [36.5, 52], [66, 53], [63, 55], [67, 56.5], [63.5, 52]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".8" fill="#9c5b3b" opacity=".7"/>`).join(""),
     ben: `<circle cx="60" cy="58" r="1.1" fill="#3a2418"/>`,
     allik: `<circle cx="35" cy="56" r="5" fill="#ff6b8b" opacity=".45"/><circle cx="65" cy="56" r="5" fill="#ff6b8b" opacity=".45"/>`,
+    gamze: `<path d="M39,62 Q40,64 41.5,63 M60.5,62 Q60,64 58.5,63" stroke="${sd}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`,
+    kalpcik: `<path d="M64,58 L60.6,54.6 Q59.6,52.4 61.8,52 Q63.4,51.8 64,53.4 Q64.6,51.8 66.2,52 Q68.4,52.4 67.4,54.6 Z" fill="#ff2d6f"/>`,
+    yildizcik: `<path d="M64,51 L65.2,54.2 L68.6,54.3 L65.9,56.4 L66.9,59.7 L64,57.7 L61.1,59.7 L62.1,56.4 L59.4,54.3 L62.8,54.2 Z" fill="#f5c542"/>`,
     bant: `<g transform="rotate(-25 64 54)"><rect x="58" y="51.5" width="12" height="5" rx="2.2" fill="#f4c99b"/><rect x="62" y="51.5" width="4" height="5" fill="#e8b27f"/></g>`,
   };
 
@@ -189,6 +217,14 @@ export function avatarSVG(a, size = 64) {
     kedi: `<path d="M27,31 L29,9 L45,21 Z M73,31 L71,9 L55,21 Z" fill="${hc === "#ececec" ? "#bbb" : hc}"/><path d="M30,26 L31,14 L40,21 Z M70,26 L69,14 L60,21 Z" fill="#ffadc6"/>`,
   };
 
+  // ---- saç aksesuarı ----
+  const hac = pick(AV.hairAccColor, a.hairAccColor, 0), hacd = shade(hac, -0.25);
+  const hairAcc = {
+    bant: `<path d="M26,43 Q25,16 50,16 Q75,16 74,43" stroke="${hac}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+    toka: `<g transform="rotate(-30 64 30)"><rect x="58" y="28" width="13" height="4" rx="2" fill="${hac}"/><circle cx="60" cy="30" r="1" fill="${hacd}"/></g>`,
+    fiyonk: `<g transform="translate(66 22) rotate(15)"><path d="M0,0 L-8,-5 L-8,5 Z M0,0 L8,-5 L8,5 Z" fill="${hac}" stroke="${hacd}" stroke-width=".6" stroke-linejoin="round"/><circle r="2.2" fill="${hacd}"/></g>`,
+  };
+
   // ---- takı ----
   const jewel = {
     kupe: `<circle cx="28" cy="57" r="2.2" fill="#f5c542"/><circle cx="72" cy="57" r="2.2" fill="#f5c542"/>`,
@@ -197,16 +233,34 @@ export function avatarSVG(a, size = 64) {
     kolye: `<path d="M40,79 Q50,92 60,79" stroke="#f5c542" stroke-width="1.3" fill="none"/><circle cx="50" cy="88.5" r="2.2" fill="#f5c542"/>`,
   };
 
-  const id = "av" + uid++;
+  // ---- desenler ----
+  const lum = (hex) => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
+  const heart = (x, y, sc, c) => `<path transform="translate(${x} ${y}) scale(${sc})" d="M0,3 L-3.4,-0.4 Q-4.4,-2.6 -2.2,-3 Q-0.6,-3.2 0,-1.6 Q0.6,-3.2 2.2,-3 Q4.4,-2.6 3.4,-0.4 Z" fill="${c}"/>`;
+  const star = (x, y, sc, c) => `<path transform="translate(${x} ${y}) scale(${sc})" d="M0,-4 L1.2,-1.2 L4,-1.2 L1.8,0.6 L2.6,3.6 L0,1.8 L-2.6,3.6 L-1.8,0.6 L-4,-1.2 L-1.2,-1.2 Z" fill="${c}"/>`;
+  const bgC = lum(bg) > 0.6 ? shade(bg, -0.18) : shade(bg, 0.3);
+  const SPOTS = [[10, 14], [26, 6], [80, 8], [92, 24], [8, 36], [90, 46], [14, 60], [88, 66], [6, 80], [94, 86], [36, 12], [66, 10]];
+  const bgPat = {
+    kalpler: SPOTS.map(([x, y], k) => heart(x, y, k % 2 ? 1.3 : 1.7, bgC)).join(""),
+    yildizlar: SPOTS.map(([x, y], k) => star(x, y, k % 2 ? 0.9 : 1.2, bgC)).join(""),
+    puantiye: SPOTS.map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="${k % 2 ? 2.2 : 3}" fill="${bgC}"/>`).join(""),
+  }[a.bgPattern] || "";
+  const pc = lum(oc) > 0.6 ? shade(oc, -0.3) : "#ffffff";
+  const outPat = {
+    cizgili: [84, 89, 94, 99].map((y) => `<rect x="10" y="${y}" width="80" height="2.2" fill="${pc}" opacity=".55"/>`).join(""),
+    puantiye: [[24, 92], [34, 86], [42, 95], [62, 86], [68, 95], [76, 90], [30, 98], [58, 99]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="${pc}" opacity=".7"/>`).join(""),
+    kalpli: [[25, 92], [36, 88], [64, 88], [75, 92], [44, 97], [56, 97]].map(([x, y]) => heart(x, y, 0.75, pc === "#ffffff" ? "#ffffff" : pc)).join(""),
+  }[a.outfitPattern] || "";
+  const BODY = "M14,101 Q14,80 50,78 Q86,80 86,101 Z";
   const hairOverHead = a.head === "bere" || a.head === "sapka";
-  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${id})">
-<rect width="100" height="100" fill="${bg}"/>${back}
+  const gradDef = ombre ? `<linearGradient id="${id}h" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="95"><stop offset=".35" stop-color="${hc}"/><stop offset="1" stop-color="${ombre}"/></linearGradient>` : "";
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath><clipPath id="${id}b"><path d="${BODY}"/></clipPath>${gradDef}</defs><g clip-path="url(#${id})">
+<rect width="100" height="100" fill="${bg}"/>${bgPat}${back}
 <rect x="44" y="62" width="12" height="18" fill="${sd}"/>
-<path d="M14,101 Q14,80 50,78 Q86,80 86,101 Z" fill="${oc}"/>${outfits[a.outfit] || outfits.tisort}${a.jewel === "kolye" ? jewel.kolye : ""}
+<path d="${BODY}" fill="${oc}"/>${outPat ? `<g clip-path="url(#${id}b)">${outPat}</g>` : ""}${outfits[a.outfit] || outfits.tisort}${a.jewel === "kolye" ? jewel.kolye : ""}
 <circle cx="28" cy="49" r="5" fill="${skin}"/><circle cx="72" cy="49" r="5" fill="${skin}"/>
 <ellipse cx="50" cy="47" rx="22" ry="24" fill="${skin}"/>
-${beardUnder[a.facial] || ""}${hairOverHead ? "" : front}
-${browSvg}${eyesSvg}
+${beardUnder[a.facial] || ""}${hairOverHead ? "" : front + (hairAcc[a.hairAcc] || "")}
+${shadowSvg}${browSvg}${eyesSvg}
 <path d="M50,50 Q48,55 51,56" stroke="${sd}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <circle cx="35" cy="56" r="4" fill="#ff8fa3" opacity=".3"/><circle cx="65" cy="56" r="4" fill="#ff8fa3" opacity=".3"/>
 ${faces[a.face] || ""}${mouths[a.mouth] || mouths.gulus}${beardOver[a.facial] || ""}
@@ -214,22 +268,40 @@ ${a.jewel && a.jewel !== "kolye" ? jewel[a.jewel] || "" : ""}${glasses[a.glasses
 </g></svg>`;
 }
 
-// Profil düzenleyicideki bölümler: [başlık, alan, tür]
-export const EDITOR = [
-  ["Ten rengi", "skin", "color"],
-  ["Saç modeli", "hair", "style"],
-  ["Saç rengi", "hairColor", "color"],
-  ["Kaşlar", "brows", "style"],
-  ["Gözler", "eyeShape", "style"],
-  ["Göz rengi", "eyes", "color"],
-  ["Ağız", "mouth", "style"],
-  ["Sakal / bıyık", "facial", "style"],
-  ["Sakal rengi", "beardColor", "color"],
-  ["Yüz detayı", "face", "style"],
-  ["Gözlük", "glasses", "style"],
-  ["Şapka / başlık", "head", "style"],
-  ["Takı", "jewel", "style"],
-  ["Kıyafet", "outfit", "style"],
-  ["Kıyafet rengi", "outfitColor", "color"],
-  ["Arka plan", "bg", "color"],
+// Profil düzenleyicisi: sekmeler ve bölümler [başlık, alan, tür, "yok" etiketi]
+export const EDITOR_TABS = [
+  { id: "yuz", label: "Yüz", sections: [
+    ["Ten rengi", "skin", "color"],
+    ["Kaşlar", "brows", "style"],
+    ["Gözler", "eyeShape", "style"],
+    ["Göz rengi", "eyes", "color"],
+    ["Göz farı", "shadow", "color", "Yok"],
+    ["Eyeliner", "liner", "style"],
+    ["Ağız", "mouth", "style"],
+    ["Ruj rengi", "lip", "color"],
+    ["Sakal / bıyık", "facial", "style"],
+    ["Sakal rengi", "beardColor", "color", "Saçla aynı"],
+    ["Yüz detayı", "face", "style"],
+  ] },
+  { id: "sac", label: "Saç", sections: [
+    ["Saç modeli", "hair", "style"],
+    ["Saç rengi", "hairColor", "color"],
+    ["Uç rengi (ombre)", "hairEnd", "color", "Yok"],
+    ["Saç aksesuarı", "hairAcc", "style"],
+    ["Aksesuar rengi", "hairAccColor", "color"],
+  ] },
+  { id: "kiyafet", label: "Kıyafet", sections: [
+    ["Kıyafet", "outfit", "style"],
+    ["Kıyafet rengi", "outfitColor", "color"],
+    ["Desen", "outfitPattern", "style"],
+  ] },
+  { id: "aksesuar", label: "Aksesuar", sections: [
+    ["Gözlük", "glasses", "style"],
+    ["Şapka / başlık", "head", "style"],
+    ["Takı", "jewel", "style"],
+  ] },
+  { id: "arka", label: "Arka plan", sections: [
+    ["Renk", "bg", "color"],
+    ["Desen", "bgPattern", "style"],
+  ] },
 ];

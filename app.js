@@ -1,6 +1,6 @@
-import { DATASETS, ESTIMATES } from "./questions.js?v=4";
-import { firebaseConfig } from "./config.js?v=4";
-import { AV, AV_LBL, DEFAULT_AV, EDITOR, avatarSVG, normalizeAv } from "./avatar.js?v=4";
+import { DATASETS, ESTIMATES } from "./questions.js?v=5";
+import { firebaseConfig } from "./config.js?v=5";
+import { AV, AV_LBL, DEFAULT_AV, EDITOR_TABS, avatarSVG, normalizeAv } from "./avatar.js?v=5";
 
 /* =========================================================
    Sabitler
@@ -14,7 +14,7 @@ const OPP_GRACE = 2500;     // rakip cevabı için ek tolerans
 const READY_FRESH = 15000;  // hazır sinyali geçerlilik süresi
 const IDS = ["m", "e"];
 const DEFAULT_NAMES = { m: "1. Oyuncu", e: "2. Oyuncu" };
-const REACTS = ["😂", "🔥", "😏", "❤️", "😘", "😤", "👀", "🥱"];
+const REACTS = ["😂", "🔥", "😏", "❤️", "🤍", "😘", "💋", "😤", "👀", "🥱"];
 
 const params = new URLSearchParams(location.search);
 const LOCAL = params.has("local");
@@ -507,13 +507,14 @@ function stats() {
     if (d.wordle === "m" || d.wordle === "e") res[d.wordle].wordle++;
     if (d.playus === "m" || d.playus === "e") res[d.playus].playus++;
     const o = overallOf(d); if (o === "m" || o === "e") res[o].overall++;
-    if (d.w) { for (const id of IDS) { run[id] = d.w === id ? run[id] + 1 : 0; res[id].best = Math.max(res[id].best, run[id]); } }
+    if (o) { for (const id of IDS) { run[id] = o === id ? run[id] + 1 : 0; res[id].best = Math.max(res[id].best, run[id]); } }
   }
-  for (const id of IDS) { let c = 0; for (const k of desc) { const w = S.days[k].w; if (!w) continue; if (w === id) c++; else break; } res[id].streak = c; }
+  // seri: genel skoru (günün kazananı) art arda kaç gün aldığı
+  for (const id of IDS) { let c = 0; for (const k of desc) { const o = overallOf(S.days[k]); if (!o) continue; if (o === id) c++; else break; } res[id].streak = c; }
   // haftanın şampiyonu: son 7 oyun günü
   const weekStart = new Date(Date.parse(S.day) - 6 * D).toISOString().slice(0, 10);
   const wk = { m: 0, e: 0 };
-  for (const k of keys) if (k >= weekStart && (S.days[k].w === "m" || S.days[k].w === "e")) wk[S.days[k].w]++;
+  for (const k of keys) { const o = overallOf(S.days[k]); if (k >= weekStart && (o === "m" || o === "e")) wk[o]++; }
   res.week = wk.m > wk.e ? "m" : wk.e > wk.m ? "e" : null;
   res.wk = wk;
   return res;
@@ -539,25 +540,30 @@ function seg(field, cur) {
 function viewBoard() {
   const st = stats(), today = S.days?.[S.day] || {};
   const me = S.me, op = other(me);
-  const plCard = (id) => `<div class="pl ${st[id].streak >= 7 ? "goldf" : ""}">${avHTML(id, 76, st[id].streak >= 7 ? "gold" : "")}
-    <div class="nm">${esc(name(id))}</div><div class="big">${st[id].duel}</div><div class="mut small">düello galibiyeti</div>
+  const gold = (id) => st[id].streak >= 7;
+  const plCard = (id) => `<div class="pl ${gold(id) ? "goldf" : ""}">${avHTML(id, 76, gold(id) ? "gold" : "")}
+    <div class="nm">${esc(name(id))}</div><div class="mut small">${st[id].streak ? `🔥 ${st[id].streak} günlük seri` : "Seri yok"}</div>
     <div class="badges">${badgesOf(id, st)}</div></div>`;
   const ov = overallOf(today);
   const cnt = (f) => (today[f] === "m" || today[f] === "e" ? today[f] : null);
   const tm = ["w", "wordle", "playus"].filter((f) => cnt(f) === "m").length, te = ["w", "wordle", "playus"].filter((f) => cnt(f) === "e").length;
   const keys = Object.keys(S.days || {}).sort().reverse().slice(0, 7);
   const cell = (v) => (v === "m" ? `<span class="dm">${esc(name("m")).slice(0, 1)}</span>` : v === "e" ? `<span class="de">${esc(name("e")).slice(0, 1)}</span>` : v === "d" ? "<span>🤝</span>" : `<span class="mut">·</span>`);
+  const sideCls = (id) => (id === "m" ? "dm" : "de");
   return `${header()}<div class="board">${plCard(me)}${plCard(op)}</div>
+  <div class="card genel"><div class="gt">👑 Genel Skor</div>
+    <div class="gs"><div class="gp"><div class="gn ${sideCls(me)}">${st[me].overall}</div><div class="small">${esc(name(me))}</div></div>
+    <div class="gd">–</div>
+    <div class="gp"><div class="gn ${sideCls(op)}">${st[op].overall}</div><div class="small">${esc(name(op))}</div></div></div>
+    <div class="mut small">Kazanılan günler · Düello + Wordle + Playus</div></div>
   <div class="card"><h3 style="margin-bottom:10px">Bugün · ${dayLabel(S.day)}</h3>
     <div class="gamerow"><div class="row between"><span class="lbl">⚔️ Düello</span><span class="small">${today.w ? (today.w === "d" ? "Berabere" : esc(name(today.w)) + " kazandı") : '<span class="mut">henüz oynanmadı</span>'}</span></div></div>
     <div class="gamerow"><span class="lbl">🟩 Wordle</span>${seg("wordle", today.wordle)}</div>
     <div class="gamerow"><span class="lbl">🎮 Playus</span>${seg("playus", today.playus)}</div>
     <div class="stat"><span>Günün skoru</span><b><span class="dm">${tm}</span> – <span class="de">${te}</span>${ov && ov !== "d" ? ` · ${esc(name(ov))} 👑` : ""}</b></div>
   </div>
-  <div class="card"><h3 style="margin-bottom:6px">Genel</h3>
-    ${[["⚔️ Düello", "duel"], ["🟩 Wordle", "wordle"], ["🎮 Playus", "playus"], ["👑 Günlük genel", "overall"]].map(([l, f]) => `<div class="stat"><span>${l}</span><b><span class="dm">${st.m[f]}</span> – <span class="de">${st.e[f]}</span></b></div>`).join("")}
-    <div class="stat"><span>🔥 En uzun seri</span><b><span class="dm">${st.m.best}</span> – <span class="de">${st.e.best}</span></b></div>
-    <div class="stat"><span>📅 Bu hafta (son 7 gün)</span><b><span class="dm">${st.wk.m}</span> – <span class="de">${st.wk.e}</span></b></div>
+  <div class="card"><h3 style="margin-bottom:6px">Oyunlar</h3>
+    ${[["⚔️ Düello", "duel"], ["🟩 Wordle", "wordle"], ["🎮 Playus", "playus"]].map(([l, f]) => `<div class="stat"><span>${l}</span><b><span class="dm">${st.m[f]}</span> – <span class="de">${st.e[f]}</span></b></div>`).join("")}
   </div>
   ${keys.length ? `<div class="card days"><h3 style="margin-bottom:6px">Son 7 gün</h3>
     <div class="d h"><span style="text-align:left">Gün</span><span>Düello</span><span>Wordle</span><span>Playus</span><span>👑</span></div>
@@ -567,17 +573,19 @@ function viewBoard() {
 /* Profil */
 function viewProfile() {
   if (!S.draft) S.draft = { name: name(S.me), av: avOf(S.me) };
+  if (!S.avTab) S.avTab = "yuz";
   const d = S.draft, a = d.av;
-  const sel = (field, v) => (field === "beardColor" && !Number.isInteger(a.beardColor) ? v === -1 : a[field] === v);
-  const swatches = (field) => {
-    const arr = AV[field];
-    const same = field === "beardColor" ? `<button class="sty ${sel(field, -1) ? "on" : ""}" style="width:auto;padding:8px 10px" data-act="av" data-f="beardColor" data-v="-1" data-n="1"><span>Saçla aynı</span></button>` : "";
-    return `<div class="opts-row">${same}${arr.map((c, i) => `<button class="sw ${sel(field, i) ? "on" : ""}" style="background:${c}" data-act="av" data-f="${field}" data-v="${i}" data-n="1"></button>`).join("")}</div>`;
+  const tab = EDITOR_TABS.find((t) => t.id === S.avTab) || EDITOR_TABS[0];
+  const swatches = (field, noneLabel) => {
+    const none = noneLabel ? `<button class="sty none ${!Number.isInteger(a[field]) ? "on" : ""}" data-act="av" data-f="${field}" data-v="-1" data-n="1"><span>${noneLabel}</span></button>` : "";
+    return `<div class="opts-row">${none}${AV[field].map((c, i) => `<button class="sw ${a[field] === i ? "on" : ""}" style="background:${c}" data-act="av" data-f="${field}" data-v="${i}" data-n="1"></button>`).join("")}</div>`;
   };
   const styles = (field) => `<div class="opts-row">${AV[field].map((v) => `<button class="sty ${a[field] === v ? "on" : ""}" data-act="av" data-f="${field}" data-v="${v}">${avatarSVG({ ...a, [field]: v }, 54)}<span>${AV_LBL[v]}</span></button>`).join("")}</div>`;
-  return `${header()}<div class="card prof"><span id="bigav"><span class="av">${avatarSVG(a, 128)}</span></span>
-  <label class="field"><span>Kullanıcı adı</span><input id="nm" maxlength="20" value="${esc(d.name)}"></label>
-  ${EDITOR.map(([title, field, kind]) => `<div class="sec"><h3>${title}</h3>${kind === "color" ? swatches(field) : styles(field)}</div>`).join("")}
+  return `${header()}<div class="prof-head"><span class="av">${avatarSVG(a, 112)}</span>
+    <div class="avtabs">${EDITOR_TABS.map((t) => `<button class="${t.id === tab.id ? "on" : ""}" data-act="avtab" data-t="${t.id}">${t.label}</button>`).join("")}</div></div>
+  <div class="card prof">
+  ${tab.id === "yuz" ? `<label class="field" style="margin-top:0"><span>Kullanıcı adı</span><input id="nm" maxlength="20" value="${esc(d.name)}"></label>` : ""}
+  ${tab.sections.map(([title, field, kind, noneLabel]) => `<div class="sec"><h3>${title}</h3>${kind === "color" ? swatches(field, noneLabel) : styles(field)}</div>`).join("")}
   <button class="btn" style="margin-top:18px" data-act="save">Kaydet</button>
   <p class="mut small" id="saved" style="min-height:18px"></p></div>`;
 }
@@ -658,11 +666,15 @@ document.addEventListener("click", async (ev) => {
       const f = b.dataset.f, v = b.dataset.n ? Number(b.dataset.v) : b.dataset.v;
       const nmEl = $("#nm"); if (nmEl) S.draft.name = nmEl.value;
       S.draft.av = { ...S.draft.av, [f]: v };
-      if (f === "beardColor" && v === -1) delete S.draft.av.beardColor;
+      if (v === -1) delete S.draft.av[f];
       const y = window.scrollY; const rows = $$(".opts-row").map((r) => r.scrollLeft);
       $("#app").innerHTML = viewProfile() + nav();
       $$(".opts-row").forEach((r, i) => (r.scrollLeft = rows[i] || 0)); window.scrollTo(0, y);
       break;
+    }
+    case "avtab": {
+      const nmEl = $("#nm"); if (nmEl) S.draft.name = nmEl.value;
+      S.avTab = b.dataset.t; $("#app").innerHTML = viewProfile() + nav(); break;
     }
     case "save": {
       const nm = ($("#nm")?.value || "").trim().slice(0, 20) || DEFAULT_NAMES[S.me];
