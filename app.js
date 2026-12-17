@@ -1,6 +1,6 @@
-import { DATASETS, ESTIMATES } from "./questions.js?v=6";
-import { firebaseConfig } from "./config.js?v=6";
-import { AV, AV_LBL, DEFAULT_AV, EDITOR_TABS, avatarSVG, normalizeAv } from "./avatar.js?v=6";
+import { DATASETS, ESTIMATES } from "./questions.js?v=7";
+import { firebaseConfig } from "./config.js?v=7";
+import { AV, AV_LBL, DEFAULT_AV, EDITOR_TABS, avatarSVG, normalizeAv } from "./avatar.js?v=7";
 
 /* =========================================================
    Sabitler

@@ -123,14 +123,14 @@ export function avatarSVG(a, size = 64) {
 
   // ---- kıyafet ----
   const outfits = {
-    tisort: `<path d="M42,78.6 Q50,87 58,78.6 Z" fill="${sd}"/>`,
+    tisort: `<path d="M42,76 Q50,87 58,76 Z" fill="${sd}"/>`,
     hoodie: `<path d="M33,80 Q50,93 67,80 Q60,77 50,77 Q40,77 33,80 Z" fill="${od}"/><path d="M45,86 L44,96 M55,86 L56,96" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`,
-    kazak: `<path d="M40,78 Q50,84 60,78 L60,83 Q50,89 40,83 Z" fill="${od}"/>`,
+    kazak: `<path d="M40,76 Q50,84 60,76 L60,83 Q50,89 40,83 Z" fill="${od}"/>`,
     balikci: `<path d="M41,66 L59,66 L60,81 Q50,84 40,81 Z" fill="${od}"/><path d="M41,70 L59,70 M41,74 L59,74 M41,78 L59,78" stroke="${oc}" stroke-width=".8"/>`,
     gomlek: `<path d="M42,78 L50,88 L46,92 L38,81 Z M58,78 L50,88 L54,92 L62,81 Z" fill="#fff"/><circle cx="50" cy="92" r="1.3" fill="${od}"/><circle cx="50" cy="97" r="1.3" fill="${od}"/>`,
-    ceket: `<path d="M42,78.6 L50,97 L58,78.6 Z" fill="#fff"/><path d="M42,78.6 L48,93 L39,86 Z M58,78.6 L52,93 L61,86 Z" fill="${od}"/>`,
-    elbise: `<path d="M41,78.5 L50,90 L59,78.5 Z" fill="${sd}"/>`,
-    forma: `<path d="M43,78.6 L50,87 L57,78.6 Z" fill="${sd}"/><path d="M14,92 L86,92" stroke="#fff" stroke-width="2"/><text x="50" y="100" font-size="9" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial">10</text>`,
+    ceket: `<path d="M42,76 L50,97 L58,76 Z" fill="#fff"/><path d="M42,76 L48,93 L39,86 Z M58,76 L52,93 L61,86 Z" fill="${od}"/>`,
+    elbise: `<path d="M41,76 L50,90 L59,76 Z" fill="${sd}"/>`,
+    forma: `<path d="M43,76 L50,87 L57,76 Z" fill="${sd}"/><path d="M14,92 L86,92" stroke="#fff" stroke-width="2"/><text x="50" y="100" font-size="9" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial">7</text>`,
   };
 
   // ---- sakal / bıyık ----
@@ -259,7 +259,7 @@ export function avatarSVG(a, size = 64) {
   return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath><clipPath id="${id}b"><path d="${BODY}"/></clipPath>${gradDef}</defs><g clip-path="url(#${id})">
 <rect width="100" height="100" fill="${bg}"/>${bgPat}${back}
 <rect x="44" y="62" width="12" height="18" fill="${sd}"/>
-<path d="${BODY}" fill="${oc}"/>${outPat ? `<g clip-path="url(#${id}b)">${outPat}</g>` : ""}${outfits[a.outfit] || outfits.tisort}${a.jewel === "kolye" ? jewel.kolye : ""}
+<path d="${BODY}" fill="${oc}"/>${outPat ? `<g clip-path="url(#${id}b)">${outPat}</g>` : ""}${["balikci", "hoodie"].includes(a.outfit) ? outfits[a.outfit] : `<g clip-path="url(#${id}b)">${outfits[a.outfit] || outfits.tisort}</g>`}${a.jewel === "kolye" ? jewel.kolye : ""}
 <circle cx="28" cy="49" r="5" fill="${skin}"/><circle cx="72" cy="49" r="5" fill="${skin}"/>
 <ellipse cx="50" cy="47" rx="22" ry="24" fill="${skin}"/>
 ${beardUnder[a.facial] || ""}${hairOverHead ? "" : front + (hairAcc[a.hairAcc] || "")}
