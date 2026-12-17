@@ -18,11 +18,11 @@ export const AV = {
   jewel: ["yok", "kupe", "halka", "hizma", "kolye"],
   outfit: ["tisort", "hoodie", "kazak", "balikci", "gomlek", "ceket", "elbise", "forma"],
   outfitColor: ["#ff6b81", "#ffa94d", "#ffd43b", "#69db7c", "#20c997", "#4dabf7", "#3b5bdb", "#9775fa", "#f783ac", "#343a40", "#f1f3f5", "#e03131", "#862e3e", "#141414", "#1c2c5b", "#6b7a3a", "#7a4b2a"],
-  outfitPattern: ["duz", "cizgili", "puantiye", "kalpli"],
+  outfitPattern: ["duz", "cizgili", "puantiye", "kalpli", "yildizli"],
   bg: ["#ffd6e7", "#d6e4ff", "#d3f9d8", "#fff3bf", "#e5dbff", "#ffe0cc", "#c5f6fa", "#ffc9c9", "#ff6b6b", "#e03131", "#7a1f2e", "#1a1a1a", "#1c2c5b", "#ff922b", "#51cf66", "#339af0", "#cc5de8"],
   bgPattern: ["yok", "kalpler", "yildizlar", "puantiye"],
   hairEnd: HAIR_COLORS,
-  hairAcc: ["yok", "bant", "toka", "fiyonk"],
+  hairAcc: ["yok", "sacbandi", "toka", "yildiztoka", "fiyonk"],
   hairAccColor: ["#ff4d8d", "#e03131", "#f5c542", "#ffffff", "#141414", "#4dabf7", "#9775fa", "#69db7c"],
   liner: ["yok", "ince", "kanat"],
   shadow: ["#f783ac", "#b197fc", "#a5713f", "#74c0fc", "#e9c46a", "#69db7c", "#343a40"],
@@ -40,7 +40,7 @@ export const AV_LBL = {
   cene: "Çene hattı", kisasakal: "Kısa sakal", gursakal: "Gür sakal", uzunsakal: "Uzun sakal",
   cil: "Çil", ben: "Ben", allik: "Allık", bant: "Yara bandı", gamze: "Gamze", kalpcik: "Kalp çıkartma", yildizcik: "Yıldız çıkartma",
   duz: "Düz", cizgili: "Çizgili", puantiye: "Puantiyeli", kalpli: "Kalpli", kalpler: "Kalpler", yildizlar: "Yıldızlar",
-  toka: "Toka", fiyonk: "Fiyonk", kanat: "Kanatlı",
+  toka: "Toka", yildiztoka: "Yıldız toka", sacbandi: "Saç bandı", yildizli: "Yıldızlı", fiyonk: "Fiyonk", kanat: "Kanatlı",
   gozluk: "Gözlük", yuvarlak: "Yuvarlak", gunes: "Güneş", kalp: "Kalp",
   bere: "Bere", sapka: "Şapka", kulaklik: "Kulaklık", tac: "Taç", cicek: "Çiçek", kedi: "Kedi kulağı",
   kupe: "Küpe", halka: "Halka küpe", hizma: "Hızma", kolye: "Kolye",
@@ -61,6 +61,7 @@ export function normalizeAv(a, def) {
     else if (a.acc === "kupe") out.jewel = "kupe";
   }
   delete out.acc;
+  if (out.hairAcc === "bant") out.hairAcc = "sacbandi";
   if (a && !a.v) {
     // ilk sürümde paletler daha kısaydı: eski indeksleri yeni paletteki aynı renge taşı
     const MAP = { skin: [1, 2, 4, 5, 6, 7], hairColor: [0, 2, 3, 4, 5, 6, 7, 9, 10], eyes: [0, 1, 3, 4, 5, 6], outfitColor: [0, 1, 2, 3, 5, 7, 8, 9, 10] };
@@ -220,8 +221,9 @@ export function avatarSVG(a, size = 64) {
   // ---- saç aksesuarı ----
   const hac = pick(AV.hairAccColor, a.hairAccColor, 0), hacd = shade(hac, -0.25);
   const hairAcc = {
-    bant: `<path d="M26,43 Q25,16 50,16 Q75,16 74,43" stroke="${hac}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+    sacbandi: `<path d="M26,43 Q25,16 50,16 Q75,16 74,43" stroke="${hac}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
     toka: `<g transform="rotate(-30 64 30)"><rect x="58" y="28" width="13" height="4" rx="2" fill="${hac}"/><circle cx="60" cy="30" r="1" fill="${hacd}"/></g>`,
+    yildiztoka: `<g transform="translate(65 27) rotate(-12)"><path d="M0,-6 L1.8,-1.9 L6,-1.8 L2.7,0.9 L3.9,5.2 L0,2.7 L-3.9,5.2 L-2.7,0.9 L-6,-1.8 L-1.8,-1.9 Z" fill="${hac}" stroke="${hacd}" stroke-width=".7" stroke-linejoin="round"/><circle r="1.1" fill="#fff" opacity=".7"/></g>`,
     fiyonk: `<g transform="translate(66 22) rotate(15)"><path d="M0,0 L-8,-5 L-8,5 Z M0,0 L8,-5 L8,5 Z" fill="${hac}" stroke="${hacd}" stroke-width=".6" stroke-linejoin="round"/><circle r="2.2" fill="${hacd}"/></g>`,
   };
 
@@ -249,6 +251,7 @@ export function avatarSVG(a, size = 64) {
     cizgili: [84, 89, 94, 99].map((y) => `<rect x="10" y="${y}" width="80" height="2.2" fill="${pc}" opacity=".55"/>`).join(""),
     puantiye: [[24, 92], [34, 86], [42, 95], [62, 86], [68, 95], [76, 90], [30, 98], [58, 99]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="${pc}" opacity=".7"/>`).join(""),
     kalpli: [[25, 92], [36, 88], [64, 88], [75, 92], [44, 97], [56, 97]].map(([x, y]) => heart(x, y, 0.75, pc === "#ffffff" ? "#ffffff" : pc)).join(""),
+    yildizli: [[25, 92], [36, 87], [64, 87], [75, 92], [44, 97], [56, 97], [30, 99], [70, 99]].map(([x, y]) => star(x, y, 0.6, pc === "#ffffff" ? "#ffffff" : pc)).join(""),
   }[a.outfitPattern] || "";
   const BODY = "M14,101 Q14,80 50,78 Q86,80 86,101 Z";
   const hairOverHead = a.head === "bere" || a.head === "sapka";
