@@ -1,6 +1,6 @@
-import { DATASETS, ESTIMATES } from "./questions.js?v=7";
-import { firebaseConfig } from "./config.js?v=7";
-import { AV, AV_LBL, DEFAULT_AV, EDITOR_TABS, avatarSVG, normalizeAv } from "./avatar.js?v=7";
+import { DATASETS, ESTIMATES } from "./questions.js?v=8";
+import { firebaseConfig } from "./config.js?v=8";
+import { AV, AV_LBL, DEFAULT_AV, EDITOR_TABS, avatarSVG, normalizeAv } from "./avatar.js?v=8";
 
 /* =========================================================
    Sabitler
@@ -677,7 +677,10 @@ document.addEventListener("click", async (ev) => {
       S.avTab = b.dataset.t; $("#app").innerHTML = viewProfile() + nav(); break;
     }
     case "save": {
-      const nm = ($("#nm")?.value || "").trim().slice(0, 20) || DEFAULT_NAMES[S.me];
+      // İsim alanı sadece "Yüz" sekmesinde var; başka sekmedeyken taslaktaki ismi kullan,
+      // o da boşsa mevcut ismi koru (asla yedek isme düşme)
+      const nmEl = $("#nm");
+      const nm = ((nmEl ? nmEl.value : S.draft.name) || "").trim().slice(0, 20) || name(S.me);
       S.draft.name = nm;
       await db.update(`users/${S.me}`, { name: nm, av: { ...S.draft.av, v: 2 } });
       const s = $("#saved"); if (s) s.textContent = "✅ Kaydedildi";
