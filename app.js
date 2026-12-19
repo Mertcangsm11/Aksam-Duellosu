@@ -1,6 +1,6 @@
-import { DATASETS, ESTIMATES } from "./questions.js?v=8";
-import { firebaseConfig } from "./config.js?v=8";
-import { AV, AV_LBL, DEFAULT_AV, EDITOR_TABS, avatarSVG, normalizeAv } from "./avatar.js?v=8";
+import { DATASETS, ESTIMATES } from "./questions.js?v=9";
+import { firebaseConfig } from "./config.js?v=9";
+import { AV, AV_LBL, DEFAULT_AV, EDITOR_TABS, avatarSVG, normalizeAv } from "./avatar.js?v=9";
 
 /* =========================================================
    Sabitler
@@ -525,10 +525,14 @@ function overallOf(d) {
   if (!m && !e) return null;
   return m > e ? "m" : e > m ? "e" : "d";
 }
+function sweepOf(d) {
+  const w = d?.w;
+  return (w === "m" || w === "e") && d.wordle === w && d.playus === w ? w : null;
+}
 function badgesOf(id, st) {
   const b = [];
-  if (st[id].streak >= 7) b.push(`<span class="badge g">👑 ${st[id].streak} seri</span>`);
-  else if (st[id].streak >= 3) b.push(`<span class="badge">🔥 ${st[id].streak} seri</span>`);
+  if (sweepOf(S.days?.[S.day]) === id) b.push(`<span class="badge g">✨ Bugün 3-0</span>`);
+  if (st[id].streak >= 3) b.push(`<span class="badge">🔥 ${st[id].streak} seri</span>`);
   if (st.week === id) b.push(`<span class="badge">🏆 Haftanın şampiyonu</span>`);
   if (S.badges?.[id]?.sniper) b.push(`<span class="badge">🎯 Keskin nişancı</span>`);
   if (st[id].best >= 7 && st[id].streak < 7) b.push(`<span class="badge">⭐ Rekor ${st[id].best}</span>`);
@@ -540,7 +544,8 @@ function seg(field, cur) {
 function viewBoard() {
   const st = stats(), today = S.days?.[S.day] || {};
   const me = S.me, op = other(me);
-  const gold = (id) => st[id].streak >= 7;
+  // Altın çerçeve: bu oyun gününde (19:00 → ertesi gün 19:00) Düello + Wordle + Playus'u kazanan
+  const gold = (id) => sweepOf(today) === id;
   const plCard = (id) => `<div class="pl ${gold(id) ? "goldf" : ""}">${avHTML(id, 76, gold(id) ? "gold" : "")}
     <div class="nm">${esc(name(id))}</div><div class="mut small">${st[id].streak ? `🔥 ${st[id].streak} günlük seri` : "Seri yok"}</div>
     <div class="badges">${badgesOf(id, st)}</div></div>`;
